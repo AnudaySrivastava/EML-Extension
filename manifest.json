@@ -1,0 +1,31 @@
+{
+  "name": "WhatsApp Encrypt/Decrypt Tool",
+  "description": "Encrypt or decrypt selected text using a passphrase.",
+  "version": "1.0",
+  "manifest_version": 3,
+
+  "permissions": [
+    "contextMenus",
+    "clipboardRead",
+    "clipboardWrite",
+    "storage",
+    "scripting"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["crypto.js", "content.js"]
+    }
+  ],
+
+  "action": {
+    "default_title": "Encrypt Tool"
+  },
+
+  "options_page": "options.html"
+}
